@@ -57,12 +57,14 @@ contract FundraiseVaultTest is Test {
         fundraiseVault.depositEth{value: depositAmount}();
 
         uint256 collectAmount = 0.5 ether;
-        
+
         vm.prank(owner);
         fundraiseVault.collectEthFund(collectAmount);
 
         assertEq(fundraiseVault.totalEthFunds(), depositAmount - collectAmount);
-    }    function testCollectFund() public {
+    }
+
+    function testCollectFund() public {
         uint256 depositAmount = 500e6; // 500 USDC
 
         // Mint some tokens to this contract for testing
@@ -426,9 +428,11 @@ contract FundraiseVaultTest is Test {
         uint256 smallAmount = 1e10;
         vm.prank(owner);
         fundraiseVault.collectEthFund(smallAmount); // Should succeed
-        
+
         assertEq(fundraiseVault.totalEthFunds(), depositAmount - smallAmount);
-    }    function testCollectUsdcFundRevertAmountTooSmall() public {
+    }
+
+    function testCollectUsdcFundRevertAmountTooSmall() public {
         uint256 depositAmount = 1000e6;
         vm.startPrank(alice);
         usdc.approve(address(fundraiseVault), depositAmount);
